@@ -1,7 +1,7 @@
 """Simulation helpers for the wealth-distribution exercises.
 
 The main function, :func:`simulate_wealth`, builds one artificial economy of
-``n`` adults. Age groups are drawn from the supplied age shares and wealth is
+``n`` number of  adults. Age groups are drawn from the supplied age shares and wealth is
 assigned either from each group's median or from a randomly drawn percentile.
 """
 
@@ -13,22 +13,22 @@ import numpy as np
 def simulate_wealth(age_shares, thresholds, n=10_000, seed=42, within_group=False):
     """Simulate ages and net wealth for ``n`` adults.
 
-    Parameters
-    ----------
-    age_shares : array_like of float
+    Parameters in the moodel 
+    ------------------------
+    age_shares : array-like,  float
         Eight probabilities in the same order as the rows of `thresholds`.
         They must be non-negative and sum to one.
-    thresholds : array_like of float, shape (8, 99)
+    thresholds : array-like of float, shape (8, 99)
         Age-specific wealth thresholds. Row ``j`` contains P1, ..., P99 for
         age group ``j``; P1 is column 0.
-    n : int, optional
+    n : integer, optional
         Number of simulated adults. Default is 10,000.
     seed : int, optional
-        Seed passed to ``np.random.default_rng``. Default is 42.
-    within_group : bool, optional
+        Seed passed to ``np.random.default_rng``. Default is 2026.
+    within_group : boolean, optional
         If False, every adult receives the P50 (column 49) of their age group.
         If True, each adult draws a rank from 1 to 99 with equal probability
-        and receives that percentile of their age group. Default is False.
+        and receives that percentile of their age group. Default option is False.
 
     Returns
     -------
