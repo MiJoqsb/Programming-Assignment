@@ -70,11 +70,12 @@ def simulate_wealth(age_shares, thresholds, n=10_000, seed=42, within_group=Fals
     lower = 0.0
     for j, share in enumerate(age_shares):
         upper = lower + share
-        if j == age_shares.size - 1:
-            # The last interval is [lower, 1); u is always below 1.
-            mask = u >= lower
-        else:
+
+        if j < age_shares.size - 1:
             mask = (u >= lower) & (u < upper)
+        else:
+            mask = u >= lower
+
         age[mask] = j
         lower = upper
 
